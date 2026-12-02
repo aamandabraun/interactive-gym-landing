@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Apresentação interativa do BarbiApp, plataforma de gestão de academias.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 400%22%3E%3Crect width=%22400%22 height=%22400%22 rx=%2280%22 fill=%22%23E10600%22/%3E%3Cg fill=%22%23FFF7F5%22 transform=%22translate(60 120) scale(.7)%22%3E%3Crect y=%2270%22 width=%2252%22 height=%22140%22 rx=%2216%22/%3E%3Crect x=%2266%22 y=%2220%22 width=%2256%22 height=%22240%22 rx=%2216%22/%3E%3Crect x=%22110%22 y=%22118%22 width=%22180%22 height=%2244%22 rx=%228%22/%3E%3Crect x=%22278%22 y=%2220%22 width=%2256%22 height=%22240%22 rx=%2216%22/%3E%3Crect x=%22348%22 y=%2270%22 width=%2252%22 height=%22140%22 rx=%2216%22/%3E%3C/g%3E%3C/svg%3E">
 <title>BarbiApp</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&family=Tinos:wght@400;700&family=Archivo:wght@400;600&family=Archivo+Black&family=Bebas+Neue&family=Barlow:wght@400;600&family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&family=Lato:wght@400;700&family=Nunito:wght@400;700;800&family=Poppins:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap">
 <style>
@@ -11,6 +17,8 @@
    LAYOUT hero: copy left, live phone right; phone: copy, then phone, then controls */
 :root{color-scheme:dark;--red:#C80500;--hot:#E10600;--black:#0B0B0C;--panel:#17171A;--line:#2A2A2E;--white:#FFF7F5;--soft-r:#FFD9D1;--soft-b:#B9B9C0;--red-ink:#FF5A4D}
 *{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--black);color:var(--white);font:17px/1.55 Manrope,Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
@@ -339,6 +347,8 @@ h1{font-size:clamp(64px,11vw,230px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
+</head>
+<body>
 
 <a class="cta float" href="#inicio">Testar o app</a>
 
@@ -762,3 +772,5 @@ const wt=document.getElementById('webtabs');
 wt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=CUSTOM[+b.dataset.i];wt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));W.st=s;W.mode=s.mode;W.paint()});
 }
 </script>
+</body>
+</html>
