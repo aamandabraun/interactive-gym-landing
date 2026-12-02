@@ -2,60 +2,84 @@
 
 > *A academia inteira no celular do aluno, a gestão na mão de quem cuida dela.*
 
-Apresentação interativa do BarbiApp, plataforma de gestão de academias desenvolvida em equipe com app em Flutter, painel em Next.js e API em NestJS. O código fica numa organização privada; aqui os celulares e o painel web funcionam de verdade, para a plateia testar no próprio celular enquanto a apresentação roda no telão.
+O BarbiApp é uma plataforma de gestão de academias que conecta academia, equipe e aluno num só lugar. O aluno acompanha treino, aulas, evolução física e mensalidades pelo app; a academia gerencia alunos, matrículas, planos, cobranças e aulas pelo app ou pelo computador, com a própria identidade visual.
 
-🌐 **[ACESSE](https://aamandabraun.github.io/interactive-gym-landing/)**
+O código do sistema fica em repositórios privados da organização [BarbiApp](https://github.com/BarbiApp). Este repositório guarda a apresentação interativa do projeto, com o app e o painel recriados na página para testar no navegador ou no celular.
+
+🌐 **[ACESSE](https://aamandabraun.github.io/interactive-gym-landing/)** · 🏢 **[ORGANIZAÇÃO](https://github.com/BarbiApp)**
 
 <br>
 
 ## 🚀 Funcionalidades
 
-- ✅ Celulares interativos com o app do aluno: Início, Treino, Aulas, Evolução e Perfil
-- ✅ Login como aluno ou como academia, cada um com as próprias abas
-- ✅ "Treinei hoje", reserva de aula, ficha de treino marcável e gráfico de peso
-- ✅ Gestão no app: painel, usuários, convite pelo WhatsApp, matrículas, planos e aulas coletivas
-- ✅ Painel web navegável com dashboard, cobranças, grade da semana e tema da unidade
-- ✅ 10 estilos de tema por unidade, com cores, fundos e fonte próprios, em claro e escuro
-- ✅ QR code para a plateia abrir a página no celular
-- ✅ Uma seção por tela, pensada para telão, e layout responsivo para mobile
+### Aluno
+- ✅ Ativação da conta por convite enviado pelo WhatsApp
+- ✅ "Treinei hoje" com sequência de dias e calendário de frequência
+- ✅ Ficha de treino, aulas coletivas com reserva de vaga e caixa de avisos
+- ✅ Evolução física com bioimpedância e gráfico do peso
+- ✅ Matrícula, mensalidades e novidades da academia
+
+### Academia
+- ✅ Painel com alunos ativos, convites pendentes e matrículas que vencem
+- ✅ Cadastro de alunos com acompanhamento de cada etapa do convite
+- ✅ Gestão de planos, matrículas, cobranças, avaliações e aulas coletivas
+- ✅ Tema da unidade: 10 estilos prontos ou um tema do zero, aplicado no app e no painel
+
+<br>
+
+## 🧩 Disposição do Projeto
+
+O sistema é dividido em três repositórios privados. O app e o painel são clientes da mesma API, que é a única fonte de dados.
+
+| Repositório | Função | Stack | Acesso |
+|-------------|--------|-------|--------|
+| `BarbiApp/app` | App mobile para alunos e administradores | Flutter | 🔒 Privado |
+| `BarbiApp/web` | Painel de gestão no computador, só para administradores | Next.js | 🔒 Privado |
+| `BarbiApp/api` | Backend: autenticação, regras de negócio e banco de dados | NestJS + PostgreSQL | 🔒 Privado |
+| `interactive-gym-landing` | Apresentação interativa do projeto (este repositório) | HTML, CSS e JavaScript | 🌐 Público |
+
+```
+App (Flutter) ──┐
+                ├──▶ API (NestJS) ──▶ PostgreSQL
+Web (Next.js) ──┘        │
+                         ├──▶ WhatsApp (Evolution API) · convites e redefinição de senha
+                         └──▶ Firebase · notificações push
+```
 
 <br>
 
 ## 🛠️ Tecnologias e Ferramentas
 
-- **HTML5** + **CSS3** — layout, temas e animações
-- **JavaScript** puro — celulares e painel interativos, sem framework
-- **Google Fonts** — Anton, Manrope e as fontes de cada tema
-- **qrcodejs** — QR code de acesso
+### App
+- **Flutter** + **Dart** — app para Android e iOS
+- **go_router** + **provider** — navegação e estado em camadas (telas, ViewModels, repositórios e serviços)
+
+### Web
+- **Next.js** + **React** + **TypeScript** — painel de gestão
+- **Tailwind CSS** + **shadcn/ui** — interface
+- **TanStack Query** — dados da API
+
+### API
+- **NestJS** + **TypeScript** — API REST
+- **Prisma** + **PostgreSQL** — banco de dados
+- **JWT** — autenticação com acesso por perfil
+- **Evolution API** (Docker) — envio de mensagens pelo WhatsApp
+- **Firebase** — notificações push
+
+### Apresentação
+- **HTML5** + **CSS3** + **JavaScript** puro — página e telas interativas
 - **GitHub Pages** — deploy em produção
 
 <br>
 
-## 📁 Estrutura do Projeto
+## 📊 O Projeto em Números
 
-```
-interactive-gym-landing/
-├── index.html    # Página inteira: estilos, conteúdo e scripts
-└── README.md
-```
-
-<br>
-
-## ⚙️ Como rodar localmente
-
-### Pré-requisitos
-- Um navegador atualizado
-
-### Passo a passo
-
-```bash
-# Clone o repositório
-git clone https://github.com/aamandabraun/interactive-gym-landing.git
-cd interactive-gym-landing
-
-# Abra a página no navegador
-open index.html
-```
+| | |
+|---|---|
+| 📱 Telas no app | 40 |
+| 🧱 Componentes reutilizáveis | 22 |
+| 🔌 Endpoints na API | 72 |
+| 🧪 Arquivos de teste | 107 |
 
 <br>
 
@@ -76,6 +100,9 @@ open index.html
 
 <br>
 
-## 🎬 Demonstração
+## 👥 Equipe
 
-![Demo do projeto](./demo.gif)
+- **Amanda** — UI/UX e design system
+- **Gabriel** — Integrações e full stack
+- **Juan** — Arquitetura e backend
+
