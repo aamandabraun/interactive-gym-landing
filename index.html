@@ -38,15 +38,24 @@ p{margin:0}
 .lede{font-size:clamp(19px,2vw,24px);font-weight:600;line-height:1.4}
 .soft{color:var(--soft-b)}
 .red .soft{color:var(--soft-r)}
-.float{position:fixed;z-index:20;top:calc(16px + env(safe-area-inset-top,0px));right:calc(max(2vw,16px) + env(safe-area-inset-right,0px));background:var(--white);color:var(--red);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.floatbar{position:fixed;z-index:20;top:calc(16px + env(safe-area-inset-top,0px));right:calc(max(2vw,16px) + env(safe-area-inset-right,0px));display:flex;gap:10px;align-items:center}
+.float{background:var(--white);color:var(--red);box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
 .float:hover{background:#fff;color:var(--hot)}
+.floatbar:not(.past) .float{opacity:0;visibility:hidden;pointer-events:none}
+.float{transition:opacity .25s,visibility .25s}
 .cta{background:var(--hot);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:800 15px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .cta:hover{background:#ff1a12}
 .cta.ghost{background:transparent;border:2px solid var(--white)}
+.cta.repo{display:inline-flex;align-items:center;gap:8px;background:rgba(11,11,12,.55);border:2px solid var(--white);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.cta.repo:hover{background:rgba(11,11,12,.8)}
+.floatbar .repo{display:none}
+.floatbar.end .repo{display:inline-flex}
+.repo-foot{display:none;align-items:center;gap:8px;margin-top:40px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .hero{margin-top:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center}
 .hero .copy{display:grid;gap:26px}
 .hero .who{font-size:15px;font-weight:700;color:var(--soft-r)}
+.hero-mark{display:none;width:clamp(96px,30vw,160px);height:auto;color:var(--soft-r)}
 .hint{font-size:14px;color:var(--soft-r);text-align:center;margin-top:16px;max-width:300px}
 .hint b{color:#fff}
 .stage{display:flex;flex-direction:column;align-items:center}
@@ -189,7 +198,7 @@ h1{font-size:clamp(64px,11vw,230px)}
 .hint{font-size:clamp(14px,1vw,19px);max-width:360px}
 .sty b{font-size:clamp(19px,1.4vw,26px)}
 .sty span{font-size:clamp(13px,.9vw,16px)}
-.float{font-size:clamp(15px,1vw,20px)}
+.floatbar .cta{font-size:clamp(15px,1vw,20px)}
 .svc{margin-top:48px}
 @media (min-width:1500px) and (min-height:1000px){.phone{zoom:1.15}}
 @media (min-width:2200px) and (min-height:1300px){.phone{zoom:1.5}}
@@ -427,6 +436,10 @@ h1{font-size:clamp(64px,11vw,230px)}
 @media (max-width:900px){
 .hero .wrap,.demo .wrap,.demo.flip .wrap,.lab{grid-template-columns:minmax(0,1fr)}
 .demo.flip .stage{order:0}
+.hero .copy{min-height:calc(100svh - clamp(72px,9vh,112px));display:flex;flex-direction:column;padding-bottom:clamp(40px,10vh,96px)}
+.hero h1{font-size:clamp(96px,40vw,240px);line-height:.9}
+.hero h1 span{display:block}
+.hero .hero-mark{display:block;margin-bottom:auto}
 .styles{grid-template-columns:repeat(2,minmax(0,1fr))}
 .arch,#por-dentro .arch,.archfoot,.flow,.ms-main .pts{grid-template-columns:minmax(0,1fr)}
 .fa{grid-auto-flow:column;justify-content:center;align-items:center;gap:10px}
@@ -439,22 +452,30 @@ h1{font-size:clamp(64px,11vw,230px)}
 }
 @media (max-width:600px){
 .cols2,.prices,.team{grid-template-columns:minmax(0,1fr)}
-.float{padding:10px 16px}
+.floatbar .cta{padding:10px 16px}
+.floatbar.end .repo{display:none}
+.repo-foot{display:inline-flex}
+.close .qrwrap{display:none}
+.close .spacer{min-height:24px}
+.close .team{gap:20px}
+.close .person{padding-top:12px;gap:4px}
+.repo-foot{margin-top:28px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<a class="cta float" href="#inicio">Testar o app</a>
+<div class="floatbar"><a class="cta repo" href="https://github.com/BarbiApp" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="cta float" href="#inicio">Testar o app</a></div>
 
 <section class="band red hero" id="inicio"><div class="wrap">
 <div class="copy">
-<h1>BarbiApp</h1>
+<h1><span>Barbi</span><span>App</span></h1>
+<svg class="hero-mark" aria-hidden="true" viewBox="0 0 400 280"><rect x="0" y="70" width="52" height="140" rx="16" fill="currentColor"/><rect x="66" y="20" width="56" height="240" rx="16" fill="currentColor"/><rect x="110" y="118" width="180" height="44" rx="8" fill="currentColor"/><rect x="278" y="20" width="56" height="240" rx="16" fill="currentColor"/><rect x="348" y="70" width="52" height="140" rx="16" fill="currentColor"/></svg>
 <p class="lede">A academia inteira no celular do aluno, a gestão na mão de quem cuida dela.</p>
 <p class="who">Amanda · Gabriel · Juan</p>
 </div>
-<div class="stage">
+<div class="stage" id="app">
 <div class="phone" id="ph-hero"></div>
 <p class="hint">Este celular funciona. Toque em <b>Entrar</b> como aluno, ou troque o e-mail para <b>admin@barbi.com</b> para entrar como academia.</p>
 </div>
@@ -645,6 +666,7 @@ h1{font-size:clamp(64px,11vw,230px)}
 <div class="person"><h3>Gabriel</h3><p>Integrações e full stack</p></div>
 <div class="person"><h3>Juan</h3><p>Arquitetura e backend</p></div>
 </div>
+<a class="repo-foot" href="https://github.com/BarbiApp" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Código no GitHub</a>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1121,6 +1143,12 @@ if(W.el){W.el.addEventListener('click',e=>W.click(e));W.el.addEventListener('inp
 const wt=document.getElementById('webtabs');
 wt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=CUSTOM[+b.dataset.i];wt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));W.st=s;W.mode=s.mode;W.paint()});
 }
+</script>
+<script>
+const floatbar=document.querySelector('.floatbar');
+floatbar.querySelector('.float').addEventListener('click',e=>{if(!matchMedia('(max-width:900px)').matches)return;e.preventDefault();document.getElementById('app').scrollIntoView({behavior:'smooth',block:'center'})});
+new IntersectionObserver(([e])=>floatbar.classList.toggle('past',!e.isIntersecting),{rootMargin:'0px 0px -50% 0px'}).observe(document.getElementById('inicio'));
+new IntersectionObserver(([e])=>floatbar.classList.toggle('end',e.isIntersecting),{threshold:.5}).observe(document.getElementById('obrigado'));
 </script>
 </body>
 </html>
